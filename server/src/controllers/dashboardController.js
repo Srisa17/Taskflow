@@ -1,0 +1,2 @@
+import Task from '../models/Task.js';
+export async function summary(req,res,next){try{const ts=await Task.find({owner:req.user._id}).select('status dueDate'),s={total:ts.length,todo:0,inProgress:0,completed:0,overdue:0},now=new Date();for(const t of ts){if(t.status==='todo')s.todo++;if(t.status==='in-progress')s.inProgress++;if(t.status==='completed')s.completed++;if(t.status!=='completed'&&t.dueDate&&t.dueDate<now)s.overdue++;}res.json({summary:s});}catch(e){next(e);}}

@@ -1,0 +1,5 @@
+import Project from '../models/Project.js';import Task from '../models/Task.js';
+export async function listProjects(req,res,next){try{res.json({projects:await Project.find({owner:req.user._id}).sort({updatedAt:-1})});}catch(e){next(e);}}
+export async function createProject(req,res,next){try{res.status(201).json({project:await Project.create({...req.body,owner:req.user._id})});}catch(e){next(e);}}
+export async function updateProject(req,res,next){try{const p=await Project.findOneAndUpdate({_id:req.params.id,owner:req.user._id},req.body,{new:true,runValidators:true});if(!p)return res.status(404).json({message:'Project not found'});res.json({project:p});}catch(e){next(e);}}
+export async function deleteProject(req,res,next){try{const p=await Project.findOneAndDelete({_id:req.params.id,owner:req.user._id});if(!p)return res.status(404).json({message:'Project not found'});await Task.deleteMany({project:p._id,owner:req.user._id});res.json({message:'Project and its tasks deleted'});}catch(e){next(e);}}
