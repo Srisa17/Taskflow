@@ -1,3 +1,4 @@
+HEAD
 # TaskFlow — MERN Project & Task Manager
 
 A personal workspace for organizing projects and tasks, tracking priorities, deadlines and progress.
@@ -49,3 +50,5 @@ Add genuine screenshots or a short screen recording after running the app (dashb
 - MVP stores bearer tokens in localStorage; production should consider secure HttpOnly cookies and CSRF protection.
 - No password reset, email verification, teams, roles or pagination.
 - No deployment configuration is included.
+# Taskflow
+
